@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dailies</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Dailies</h1>
+        <p id="date" class="muted"></p>
+      </div>
+      <div class="right">
+        <div id="progress" class="progress"><span id="count">0/0</span><div class="bar"><div id="fill"></div></div></div>
+        <button id="editBtn" class="ghost">Edit</button>
+      </div>
+    </header>
+
+    <ul id="list"></ul>
+    <p id="empty" class="muted hidden">No games yet. Turn on Edit to add some.</p>
+
+    <form id="form" class="hidden" autocomplete="off">
+      <h2 id="formTitle">Add a game</h2>
+      <div class="row">
+        <input id="fEmoji" class="emoji-in" placeholder="🎯" maxlength="8">
+        <input id="fName" placeholder="Name" required>
+      </div>
+      <input id="fUrl" placeholder="https://..." required>
+      <div class="row">
+        <button type="submit" id="fSubmit">Add</button>
+        <button type="button" id="fCancel" class="ghost hidden">Cancel</button>
+      </div>
+      <p class="muted small">Drag rows to reorder while editing.</p>
+    </form>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
